@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RMK1 Timetable Extractor</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 2rem; line-height: 1.4; }
+    .row { display: flex; gap: 1rem; flex-direction: column; align-items: flex-start; flex-wrap: wrap; }
+    label { font-weight: 600; }
+    select { padding: 0.4rem 0.6rem; }
+    #status { margin-top: 1rem; }
+    pre { padding: 1rem; border: 1px solid #ccc; border-radius: 8px; overflow: auto; max-height: 60vh; }
+    .hint { color: #666; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>RMK1 Timetable Extractor</h1>
+
+  <div class="row">
+    <label for="group">Group:</label>
+    <select id="group" name="group">
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+    </select>
+
+    <label for="file">Upload .xlsx file:</label>
+    <input id="file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+    
+    <button id="downloadIcs" style="display:none; padding: 0.5rem 1rem; cursor: pointer;">Download Calendar (.ics)</button>
+  </div>
+
+  <div id="status"></div>
+  <h2>Timetable</h2>
+  <pre id="output">No file loaded yet.</pre>
+
+  <script src="./index.js" type="module"></script>
+</body>
+</html>
